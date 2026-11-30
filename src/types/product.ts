@@ -26,3 +26,6 @@ export interface ProductsPage {
   data: ProductData[];
   meta: { total: number; page: number; limit: number; totalPages: number };
 }
+export type ProductUpdate = Partial<
+  Omit<ProductData, "id" | "createdAt" | "updatedAt">
+>;
