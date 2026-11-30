@@ -1,5 +1,6 @@
 import type { Request, Response } from "express";
-import { listProducts } from "../services/product.service";
+import { getProduct, listProducts } from "../services/product.service";
+
 const readId = (req: Request): number | null => {
   const id = Number(req.params.id);
   return Number.isInteger(id) && id > 0 ? id : null;
@@ -13,4 +14,17 @@ export async function list(req: Request, res: Response) {
       : undefined;
 
   res.json(await listProducts({ page, limit, category }));
+}
+export async function getOne(req: Request, res: Response): Promise<void> {
+  const id = readId(req);
+  if (id === null) {
+    res.status(400).json({ message: "id must be a positive number" });
+    return;
+  }
+  const product = await getProduct(id);
+  if (!product) {
+    res.status(404).json({ message: "Product not found" });
+    return;
+  }
+  res.json(product);
 }
