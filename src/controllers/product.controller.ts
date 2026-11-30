@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 import {
   createProduct,
+  deleteProduct,
   getProduct,
   listProducts,
   updateProduct,
@@ -62,4 +63,18 @@ export async function update(req: Request, res: Response) {
     return;
   }
   res.json(product);
+}
+export async function remove(req: Request, res: Response) {
+  const id = readId(req);
+  if (id == null) {
+    res.status(400).json({ message: "id must be a positive number" });
+    return;
+  }
+
+  const deleted = await deleteProduct(id);
+  if (!deleted) {
+    res.status(404).json({ message: "Product not found" });
+    return;
+  }
+  res.status(204).send();
 }
