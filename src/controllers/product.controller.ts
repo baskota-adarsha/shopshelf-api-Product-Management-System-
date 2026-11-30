@@ -3,6 +3,7 @@ import {
   createProduct,
   getProduct,
   listProducts,
+  updateProduct,
 } from "../services/product.service";
 import { readProduct } from "../utils/validateProduct";
 import { ProductInput } from "../types/product";
@@ -42,4 +43,23 @@ export async function create(req: Request, res: Response): Promise<void> {
   }
   const product = await createProduct(result.input as ProductInput);
   res.status(201).json(product);
+}
+export async function update(req: Request, res: Response) {
+  const id = readId(req);
+  if (id === null) {
+    res.status(400).json({ message: "id must be a positive number" });
+    return;
+  }
+
+  const result = readProduct(req.body ?? {});
+  if ("error" in result) {
+    res.status(400).json({ message: result.error });
+    return;
+  }
+  const product = await updateProduct(id, result.input);
+  if (!product) {
+    res.status(404).json({ message: "Product not found" });
+    return;
+  }
+  res.json(product);
 }
