@@ -1,5 +1,11 @@
 import type { Request, Response } from "express";
-import { getProduct, listProducts } from "../services/product.service";
+import {
+  createProduct,
+  getProduct,
+  listProducts,
+} from "../services/product.service";
+import { readProduct } from "../utils/validateProduct";
+import { ProductInput } from "../types/product";
 
 const readId = (req: Request): number | null => {
   const id = Number(req.params.id);
@@ -27,4 +33,13 @@ export async function getOne(req: Request, res: Response): Promise<void> {
     return;
   }
   res.json(product);
+}
+export async function create(req: Request, res: Response): Promise<void> {
+  const result = readProduct(req.body ?? {});
+  if ("error" in result) {
+    res.status(400).json({ message: result.error });
+    return;
+  }
+  const product = await createProduct(result.input as ProductInput);
+  res.status(201).json(product);
 }
