@@ -52,7 +52,7 @@ export async function update(req: Request, res: Response) {
     return;
   }
 
-  const result = readProduct(req.body ?? {});
+  const result = readProduct(req.body ?? {}, true);
   if ("error" in result) {
     res.status(400).json({ message: result.error });
     return;

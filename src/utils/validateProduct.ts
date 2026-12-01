@@ -4,7 +4,7 @@ type Result = { input: Partial<ProductInput> } | { error: string };
 export function readProduct(body: Body, partial = false): Result {
   const input: Partial<ProductInput> = {};
 
-  if (body.name !== undefined) {
+  if (!partial || body.name !== undefined) {
     if (typeof body.name !== "string" || body.name.trim() === "") {
       return { error: "name is required" };
     }
@@ -12,7 +12,7 @@ export function readProduct(body: Body, partial = false): Result {
     input.name = body.name.trim();
   }
 
-  if (body.price !== undefined) {
+  if (!partial || body.price !== undefined) {
     if (typeof body.price !== "number" || body.price < 0) {
       return { error: "price must be a number, 0 or more" };
     }
