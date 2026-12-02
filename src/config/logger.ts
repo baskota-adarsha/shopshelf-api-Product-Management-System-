@@ -12,7 +12,7 @@ export const logger = winston.createLogger({
     new winston.transports.File({ filename: path.join(logsDir, "app.log") }),
     new winston.transports.File({
       filename: path.join(logsDir, "error.log"),
-      level: "error.log",
+      level: "error",
     }),
     new winston.transports.Console({
       format: winston.format.combine(
