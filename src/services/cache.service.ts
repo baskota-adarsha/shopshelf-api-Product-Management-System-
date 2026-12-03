@@ -16,3 +16,14 @@ export async function cacheGet(key: string) {
     return null;
   }
 }
+
+export async function cacheSet(key: string, value: string, ttlSeconds: number) {
+  try {
+    await redis.set(key, JSON.stringify(value), "EX", ttlSeconds);
+  } catch (error) {
+    logger.warn("cache set failed", {
+      key,
+      error: String(error),
+    });
+  }
+}
