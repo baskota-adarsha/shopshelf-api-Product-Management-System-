@@ -1,6 +1,6 @@
 import Redis from "ioredis";
 import { logger } from "./logger";
-export const redis = new Redis("aa", {
+export const redis = new Redis("redis://localhost:6379", {
   maxRetriesPerRequest: 1,
   enableOfflineQueue: false,
 });
