@@ -27,3 +27,11 @@ export async function cacheSet(key: string, value: string, ttlSeconds: number) {
     });
   }
 }
+export async function cacheDelete(...keys: string[]) {
+  if (keys.length === 0) return;
+  try {
+    await redis.del(...keys);
+  } catch (error) {
+    logger.warn("cache delete failed", { keys, error: String(error) });
+  }
+}
