@@ -1,0 +1,18 @@
+import { logger } from "../config/logger";
+import { redis } from "../config/redis";
+
+export async function cacheGet(key: string) {
+  try {
+    const raw = await redis.get(key);
+    if (raw === null) {
+      logger.info("cache miss", { key });
+      return null;
+    }
+    logger.info("cache hit", { key });
+
+    return JSON.parse(raw);
+  } catch (error) {
+    logger.warn("cache get failed", { key, error: String(error) });
+    return null;
+  }
+}
