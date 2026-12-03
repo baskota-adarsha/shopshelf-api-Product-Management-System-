@@ -35,3 +35,17 @@ export async function cacheDelete(...keys: string[]) {
     logger.warn("cache delete failed", { keys, error: String(error) });
   }
 }
+
+export async function cacheDeleteByPrefix(prefix: string) {
+  try {
+    const keys: string[] = [];
+    const stream = redis.scanStream({ match: ` ${prefix}* `, count: 100 });
+    for await (const batch of stream) keys.push(...(batch as string[]));
+    if (keys.length > 0) await redis.del(...keys);
+  } catch (error) {
+    logger.warn("cache delete by prefix failed", {
+      prefix,
+      error: String(error),
+    });
+  }
+}
