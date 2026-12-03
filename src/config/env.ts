@@ -3,7 +3,7 @@ export const env = {
   port: Number(process.env.PORT ?? 3100),
   db: {
     host: process.env.DB_HOST ?? "localhost",
-    port: Number(process.env.DB_PORT) ?? 5433,
+    port: Number(process.env.DB_PORT ?? 5433),
     user: process.env.DB_USER ?? "postgres",
     pass: process.env.DB_PASS ?? "postgres",
     name: process.env.DB_NAME ?? "shopshelf",
