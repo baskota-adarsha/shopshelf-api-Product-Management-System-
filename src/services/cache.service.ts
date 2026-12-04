@@ -17,7 +17,11 @@ export async function cacheGet(key: string) {
   }
 }
 
-export async function cacheSet(key: string, value: string, ttlSeconds: number) {
+export async function cacheSet(
+  key: string,
+  value: unknown,
+  ttlSeconds: number,
+) {
   try {
     await redis.set(key, JSON.stringify(value), "EX", ttlSeconds);
   } catch (error) {
