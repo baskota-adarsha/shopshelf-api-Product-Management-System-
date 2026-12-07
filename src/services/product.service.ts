@@ -13,6 +13,7 @@ import {
   cacheGet,
   cacheSet,
 } from "./cache.service";
+import { indexProduct, removeFromIndex } from "./search.service";
 
 const PRODUCT_TTL = 60;
 const LIST_TTL = 30;
@@ -63,6 +64,7 @@ export async function createProduct(input: ProductInput): Promise<ProductData> {
   const row = await Product.create(input);
   const data = toData(row);
   await clearCache();
+  await indexProduct(data);
   return data;
 }
 export async function updateProduct(
@@ -74,6 +76,7 @@ export async function updateProduct(
   await row.update(changes);
   const data = toData(row);
   await clearCache(id);
+  await indexProduct(data);
   return data;
 }
 
@@ -83,5 +86,6 @@ export async function deleteProduct(id: number): Promise<boolean> {
 
   await row.destroy();
   await clearCache(id);
+  await removeFromIndex(id);
   return true;
 }
