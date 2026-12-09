@@ -10,7 +10,7 @@ const client = new Client({
   requestTimeout: 3000,
 });
 
-export async function ensureElasticSearchIndex() {
+export async function ensureSearchIndex() {
   const exists = await client.indices.exists({ index: INDEX });
   if (exists) return;
 

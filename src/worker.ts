@@ -1,7 +1,7 @@
 import { logger as appLogger } from "./config/logger";
 import amqp from "amqplib";
 import { QUEUE } from "./services/events.service";
-import { error } from "node:console";
+
 const logger = appLogger.child({ service: "worker" });
 const LOW_STOCK = 5;
 async function main() {
