@@ -15,7 +15,14 @@
     "seed": "tsx src/scripts/seed.ts",
     "reindex": "tsx src/scripts/reindex.ts",
     "lint": "eslint src",
-    "format": "prettier --write src"
+    "format": "prettier --write src",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "src/**/*.ts": [
+      "eslint --fix",
+      "prettier --write"
+    ]
   },
   "repository": {
     "type": "git",
